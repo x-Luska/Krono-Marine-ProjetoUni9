@@ -1,0 +1,34 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
+<h2 class="mb-4">Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small class="text-muted">Vendas</small><div class="fs-4 fw-bold">@Model.TotalVendas.ToString("C")</div></div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small class="text-muted">Pedidos</small><div class="fs-4 fw-bold">@Model.TotalPedidos</div></div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small class="text-muted">Produtos</small><div class="fs-4 fw-bold">@Model.TotalProdutos</div></div></div></div>
+    <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><small class="text-muted">Clientes</small><div class="fs-4 fw-bold">@Model.TotalClientes</div></div></div></div>
+</div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card shadow-sm"><div class="card-header fw-semibold text-danger"><i class="bi bi-exclamation-triangle"></i> Estoque baixo (5 ou menos)</div>
+        <ul class="list-group list-group-flush">
+            @foreach (var p in Model.EstoqueBaixo)
+            {
+                <li class="list-group-item d-flex justify-content-between"><a asp-controller="Produtos" asp-action="Editar" asp-route-id="@p.Id">@p.Nome</a><span class="badge bg-danger">@p.Estoque</span></li>
+            }
+            @if (!Model.EstoqueBaixo.Any()) { <li class="list-group-item text-muted">Nenhum produto com estoque baixo.</li> }
+        </ul></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm"><div class="card-header fw-semibold">Últimos pedidos</div>
+        <ul class="list-group list-group-flush">
+            @foreach (var p in Model.UltimosPedidos)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <a asp-controller="Pedidos" asp-action="Detalhes" asp-route-id="@p.Id">#@p.Id — @p.Cliente?.Nome</a>
+                    <span>@p.ValorTotal.ToString("C") <span class="badge bg-secondary">@p.Status</span></span>
+                </li>
+            }
+            @if (!Model.UltimosPedidos.Any()) { <li class="list-group-item text-muted">Nenhum pedido ainda.</li> }
+        </ul></div>
+    </div>
+</div>

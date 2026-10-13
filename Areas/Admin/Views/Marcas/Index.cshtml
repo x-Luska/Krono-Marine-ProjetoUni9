@@ -1,0 +1,23 @@
+@model List<Marca>
+@{ ViewData["Title"] = "Marcas"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Marcas</h2>@if (User.IsInRole("Admin")) { <a class="btn btn-gold" asp-action="Criar"><i class="bi bi-plus-lg"></i> Nova marca</a> }
+</div>
+<table class="table table-hover align-middle bg-white shadow-sm">
+    <thead><tr><th>Nome</th>@if (User.IsInRole("Admin")) { <th></th> }</tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr><td>@m.Nome</td>
+        @if (User.IsInRole("Admin"))
+        {
+            <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" asp-action="Editar" asp-route-id="@m.Id"><i class="bi bi-pencil"></i></a>
+            <form asp-action="Excluir" asp-route-id="@m.Id" method="post" class="d-inline" onsubmit="return confirm('Excluir esta marca?');">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        </td>
+        }
+        </tr>
+    }
+    </tbody>
+</table>

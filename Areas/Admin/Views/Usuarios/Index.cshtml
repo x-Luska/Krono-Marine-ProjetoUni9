@@ -1,0 +1,19 @@
+@model List<Usuario>
+@{ ViewData["Title"] = "Usuários"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Usuários do sistema</h2><a class="btn btn-gold" asp-action="Criar"><i class="bi bi-plus-lg"></i> Novo usuário</a>
+</div>
+<table class="table table-hover align-middle bg-white shadow-sm">
+    <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr><td>@u.Nome</td><td>@u.Email</td><td><span class="badge @(u.Perfil == "Admin" ? "bg-danger" : "bg-primary")">@u.Perfil</span></td>
+        <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" asp-action="Editar" asp-route-id="@u.Id"><i class="bi bi-pencil"></i></a>
+            <form asp-action="Excluir" asp-route-id="@u.Id" method="post" class="d-inline" onsubmit="return confirm('Excluir este usuário?');">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        </td></tr>
+    }
+    </tbody>
+</table>

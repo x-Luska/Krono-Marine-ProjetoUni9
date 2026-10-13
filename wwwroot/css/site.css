@@ -1,0 +1,24 @@
+:root { --pc-navy: #0f1d36; --pc-gold: #d4af37; --pc-light: #f5f6fa; --pc-cta: #f26a1b; }
+body { background: var(--pc-light); }
+.bg-pc { background: var(--pc-navy) !important; }
+.text-gold { color: var(--pc-gold); }
+.topbar { background: var(--pc-gold); color: var(--pc-navy); font-weight: 600; }
+.btn-gold { background: var(--pc-gold); color: var(--pc-navy); font-weight: 600; border: 0; }
+.btn-gold:hover { background: #b8962e; color: var(--pc-navy); }
+.hero { background: linear-gradient(120deg, var(--pc-navy), #1d3557); color: #fff; border-radius: 1rem; }
+.produto-card img { aspect-ratio: 1/1; object-fit: cover; }
+.produto-card { transition: transform .15s, box-shadow .15s; border: 0; }
+.produto-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important; }
+.preco { font-size: 1.25rem; font-weight: 700; color: var(--pc-navy); }
+.nav-link.btn-link { color: rgba(255,255,255,.55); text-decoration: none; }
+.beneficio i { font-size: 2rem; color: var(--pc-gold); }
+
+/* ===== Visual Krono Marine (área pública) ===== */
+.public { background: #fff; font-family: 'Montserrat', system-ui, sans-serif; }
+.public h1, .public h2, .public h3 { font-weight: 800; letter-spacing: .02em; }
+.public h2, .public h3 { text-transform: uppercase; }
+.public .navbar-brand { letter-spacing: .08em; }
+.public .navbar .nav-link { text-transform: uppercase; font-size: .85rem; font-weight: 600; letter-spacing: .06em; }
+.btn-cta { background: var(--pc-cta); color: #fff; font-weight: 700; border: 0; text-transform: uppercase; letter-spacing: .03em; }
+.btn-cta:hover { background: #d9560d; color: #fff; }
+.hero-img { max-height: 300px; width: auto; max-width: 100%; border-radius: 1rem; border: 3px solid var(--pc-gold); box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.35); }

@@ -1,0 +1,28 @@
+@model List<Produto>
+@{ ViewData["Title"] = "Início"; }
+
+<section class="hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-7">
+            <h1 class="display-5 fw-bold">Estilo marinho, no <span class="text-gold">pulso certo</span></h1>
+            <p class="lead">Relógios das melhores marcas com preço que cabe no seu bolso e parcelamento em até 6x sem juros.</p>
+            <a class="btn btn-cta btn-lg" asp-controller="Catalogo" asp-action="Index">Ver todos os relógios</a>
+        </div>
+        <div class="col-md-5 text-center d-none d-md-block"><img src="~/img/relogio.jpg" class="hero-img" alt="Relógio Krono Marine" /></div>
+    </div>
+</section>
+
+<section class="row text-center g-3 mb-4">
+    <div class="col-6 col-md-3 beneficio"><i class="bi bi-truck"></i><div class="fw-semibold">Frete grátis</div><small class="text-muted">acima de R$ 199</small></div>
+    <div class="col-6 col-md-3 beneficio"><i class="bi bi-credit-card"></i><div class="fw-semibold">6x sem juros</div><small class="text-muted">no cartão</small></div>
+    <div class="col-6 col-md-3 beneficio"><i class="bi bi-shield-check"></i><div class="fw-semibold">Garantia</div><small class="text-muted">de 1 ano</small></div>
+    <div class="col-6 col-md-3 beneficio"><i class="bi bi-arrow-repeat"></i><div class="fw-semibold">Troca fácil</div><small class="text-muted">em até 7 dias</small></div>
+</section>
+
+<h3 class="mb-3">Destaques</h3>
+<div class="row row-cols-2 row-cols-md-4 g-3">
+    @foreach (var p in Model)
+    {
+        <div class="col"><partial name="_ProdutoCard" model="p" /></div>
+    }
+</div>

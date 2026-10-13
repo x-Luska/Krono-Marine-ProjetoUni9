@@ -1,0 +1,25 @@
+@model List<Pedido>
+@{ ViewData["Title"] = "Meus pedidos"; }
+<h2 class="mb-3">Meus pedidos</h2>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Você ainda não fez nenhum pedido.</div>
+}
+@foreach (var p in Model)
+{
+    <div class="card mb-3 shadow-sm">
+        <div class="card-header d-flex justify-content-between">
+            <span><strong>Pedido #@p.Id</strong> — @p.DataPedido.ToString("dd/MM/yyyy HH:mm")</span>
+            <span class="badge bg-secondary">@p.Status</span>
+        </div>
+        <ul class="list-group list-group-flush">
+            @foreach (var i in p.Itens)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>@i.Quantidade x @i.Produto?.Nome</span><span>@((i.PrecoUnitario * i.Quantidade).ToString("C"))</span>
+                </li>
+            }
+        </ul>
+        <div class="card-footer text-end"><strong>Total: @p.ValorTotal.ToString("C")</strong></div>
+    </div>
+}

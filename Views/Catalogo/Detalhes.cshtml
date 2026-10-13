@@ -1,0 +1,32 @@
+@model Produto
+@{
+    ViewData["Title"] = Model.Nome;
+    var img = string.IsNullOrWhiteSpace(Model.ImagemUrl) ? "https://placehold.co/600x600/0f1d36/d4af37?text=Krono+Marine" : Model.ImagemUrl;
+}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a asp-action="Index">Relógios</a></li>
+    <li class="breadcrumb-item active">@Model.Nome</li>
+</ol></nav>
+<div class="row g-4">
+    <div class="col-md-5"><img src="@img" class="img-fluid rounded shadow-sm" alt="@Model.Nome" /></div>
+    <div class="col-md-7">
+        <small class="text-muted">@Model.Marca?.Nome • @Model.Categoria?.Nome</small>
+        <h2>@Model.Nome</h2>
+        <div class="display-6 fw-bold" style="color:var(--pc-navy)">@Model.Preco.ToString("C")</div>
+        <p class="text-muted">ou 6x de @((Model.Preco / 6).ToString("C")) sem juros</p>
+        <p>@Model.Descricao</p>
+        @if (Model.Estoque > 0)
+        {
+            <p class="text-success"><i class="bi bi-check-circle"></i> Em estoque (@Model.Estoque unidades)</p>
+            <form asp-controller="Carrinho" asp-action="Adicionar" method="post" class="d-flex gap-2" style="max-width:300px">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="number" name="quantidade" value="1" min="1" max="@Model.Estoque" class="form-control" style="width:90px" />
+                <button class="btn btn-cta flex-grow-1"><i class="bi bi-cart-plus"></i> Comprar</button>
+            </form>
+        }
+        else
+        {
+            <p class="text-danger fw-semibold">Produto esgotado</p>
+        }
+    </div>
+</div>

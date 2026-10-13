@@ -1,0 +1,15 @@
+@model Cliente
+@{ ViewData["Title"] = Model.Id == 0 ? "Novo cliente" : "Editar cliente"; }
+<h2 class="mb-3">@ViewData["Title"]</h2>
+<form method="post" asp-action="@(Model.Id == 0 ? "Criar" : "Editar")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" class="card card-body shadow-sm" style="max-width:700px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label asp-for="Nome" class="form-label"></label><input asp-for="Nome" class="form-control" /><span asp-validation-for="Nome" class="text-danger"></span></div>
+    <div class="row">
+        <div class="col-md-7 mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+        <div class="col-md-5 mb-3"><label asp-for="Telefone" class="form-label"></label><input asp-for="Telefone" class="form-control" /></div>
+    </div>
+    <div class="mb-3"><label asp-for="Endereco" class="form-label"></label><input asp-for="Endereco" class="form-control" /></div>
+    <div class="mb-3"><label class="form-label">@(Model.Id == 0 ? "Senha" : "Nova senha (deixe em branco para manter)")</label><input type="password" name="senha" class="form-control" autocomplete="new-password" /></div>
+    <div><button class="btn btn-gold">Salvar</button> <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a></div>
+</form>

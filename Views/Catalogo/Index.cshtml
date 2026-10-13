@@ -1,0 +1,37 @@
+@model CatalogoViewModel
+@{ ViewData["Title"] = "Relógios"; }
+<h2 class="mb-3">Relógios</h2>
+<form method="get" class="card card-body mb-4 shadow-sm">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3"><label class="form-label small">Buscar</label><input name="busca" value="@Model.Busca" class="form-control" placeholder="Nome do relógio" /></div>
+        <div class="col-md-2"><label class="form-label small">Categoria</label>
+            <select name="categoriaId" class="form-select">
+                <option value="">Todas</option>
+                @foreach (var c in Model.Categorias) { <option value="@c.Id" selected="@(Model.CategoriaId == c.Id)">@c.Nome</option> }
+            </select></div>
+        <div class="col-md-2"><label class="form-label small">Marca</label>
+            <select name="marcaId" class="form-select">
+                <option value="">Todas</option>
+                @foreach (var m in Model.Marcas) { <option value="@m.Id" selected="@(Model.MarcaId == m.Id)">@m.Nome</option> }
+            </select></div>
+        <div class="col-md-2"><label class="form-label small">Preço até (R$)</label><input name="precoMax" value="@Model.PrecoMax" class="form-control" placeholder="300" /></div>
+        <div class="col-md-2"><label class="form-label small">Ordenar</label>
+            <select name="ordem" class="form-select">
+                <option value="">Nome</option>
+                <option value="menor" selected="@(Model.Ordem == "menor")">Menor preço</option>
+                <option value="maior" selected="@(Model.Ordem == "maior")">Maior preço</option>
+            </select></div>
+        <div class="col-md-1"><button class="btn btn-gold w-100"><i class="bi bi-funnel"></i></button></div>
+    </div>
+</form>
+
+@if (!Model.Produtos.Any())
+{
+    <div class="alert alert-info">Nenhum relógio encontrado com esses filtros.</div>
+}
+<div class="row row-cols-2 row-cols-md-4 g-3">
+    @foreach (var p in Model.Produtos)
+    {
+        <div class="col"><partial name="_ProdutoCard" model="p" /></div>
+    }
+</div>

@@ -1,0 +1,18 @@
+@{ ViewData["Title"] = "Contato"; }
+<div class="row">
+    <div class="col-md-6">
+        <h2>Fale conosco</h2>
+        <form method="post" asp-action="Contato">
+            <div class="mb-3"><label class="form-label">Nome</label><input name="nome" class="form-control" required /></div>
+            <div class="mb-3"><label class="form-label">E-mail</label><input name="email" type="email" class="form-control" required /></div>
+            <div class="mb-3"><label class="form-label">Mensagem</label><textarea name="mensagem" rows="4" class="form-control" required></textarea></div>
+            <button class="btn btn-gold">Enviar</button>
+        </form>
+    </div>
+    <div class="col-md-5 offset-md-1 mt-4 mt-md-0">
+        <h5>Atendimento</h5>
+        <p><i class="bi bi-envelope"></i> contato@kronomarine.com.br<br />
+        <i class="bi bi-whatsapp"></i> (11) 99999-0000<br />
+        <i class="bi bi-clock"></i> Seg a Sex, 9h às 18h</p>
+    </div>
+</div>

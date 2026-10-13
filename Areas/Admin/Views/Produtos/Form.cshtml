@@ -1,0 +1,28 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Produto
+@{ ViewData["Title"] = Model.Id == 0 ? "Novo produto" : "Editar produto"; }
+<h2 class="mb-3">@ViewData["Title"]</h2>
+<form method="post" asp-action="@(Model.Id == 0 ? "Criar" : "Editar")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" class="card card-body shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="row">
+        <div class="col-md-8 mb-3"><label asp-for="Nome" class="form-label"></label><input asp-for="Nome" class="form-control" /><span asp-validation-for="Nome" class="text-danger"></span></div>
+        <div class="col-md-4 mb-3"><label asp-for="Preco" class="form-label"></label><input asp-for="Preco" type="text" class="form-control" /><span asp-validation-for="Preco" class="text-danger"></span></div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3"><label asp-for="CategoriaId" class="form-label"></label>
+            <select asp-for="CategoriaId" asp-items="(SelectList)ViewBag.Categorias" class="form-select"><option value="0">Selecione...</option></select>
+            <span asp-validation-for="CategoriaId" class="text-danger"></span></div>
+        <div class="col-md-4 mb-3"><label asp-for="MarcaId" class="form-label"></label>
+            <select asp-for="MarcaId" asp-items="(SelectList)ViewBag.Marcas" class="form-select"><option value="0">Selecione...</option></select>
+            <span asp-validation-for="MarcaId" class="text-danger"></span></div>
+        <div class="col-md-4 mb-3"><label asp-for="Estoque" class="form-label"></label><input asp-for="Estoque" type="number" class="form-control" /><span asp-validation-for="Estoque" class="text-danger"></span></div>
+    </div>
+    <div class="mb-3"><label asp-for="ImagemUrl" class="form-label"></label><input asp-for="ImagemUrl" class="form-control" placeholder="https://..." /></div>
+    <div class="mb-3"><label asp-for="Descricao" class="form-label"></label><textarea asp-for="Descricao" rows="3" class="form-control"></textarea></div>
+    <div class="mb-3">
+        <div class="form-check form-check-inline"><input asp-for="Ativo" class="form-check-input" /><label asp-for="Ativo" class="form-check-label"></label></div>
+        <div class="form-check form-check-inline"><input asp-for="Destaque" class="form-check-input" /><label asp-for="Destaque" class="form-check-label">Destaque na home</label></div>
+    </div>
+    <div><button class="btn btn-gold">Salvar</button> <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a></div>
+</form>
